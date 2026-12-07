@@ -1,0 +1,109 @@
+/* Todas as animações do app. Só transform/opacity (e stroke-dashoffset em ícones). */
+
+@keyframes aurora-a {
+  from { transform: translate3d(-8%, -6%, 0) scale(1); }
+  to { transform: translate3d(14%, 10%, 0) scale(1.18); }
+}
+
+@keyframes aurora-b {
+  from { transform: translate3d(10%, -4%, 0) scale(1.1); }
+  to { transform: translate3d(-12%, 12%, 0) scale(0.95); }
+}
+
+@keyframes aurora-c {
+  from { transform: translate3d(-10%, 8%, 0) scale(0.95); }
+  to { transform: translate3d(12%, -10%, 0) scale(1.15); }
+}
+
+@keyframes aurora-d {
+  from { transform: translate3d(6%, 10%, 0) scale(1.05); }
+  to { transform: translate3d(-14%, -8%, 0) scale(1.2); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes wave {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes copied-in {
+  from { opacity: 0; transform: translate3d(-4px, 0, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+/* Entrada escalonada: use .enter e, opcionalmente, --enter-delay */
+.enter {
+  animation: rise 480ms var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora__blob,
+  .spinner,
+  .text-card--result .text-card__body::after,
+  .speaker-wave,
+  .enter,
+  .chip,
+  .result-text,
+  .card-actions__copied,
+  .check-icon,
+  .check-icon path {
+    animation: none !important;
+  }
+
+  .aurora__blob {
+    transform: none !important;
+  }
+
+  .language-bar__swap,
+  .translate-button,
+  .icon-button,
+  .select-pill select,
+  .theme-toggle,
+  .theme-toggle svg {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  /* A rotação do ícone de inverter vira troca instantânea (a orientação final é mantida) */
+  .language-bar__swap-icon {
+    transition: none !important;
+  }
+
+  .check-icon path {
+    stroke-dashoffset: 0 !important;
+  }
+
+  .text-card--result .text-card__body::after {
+    display: none;
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Poliglota — tradutor de textos</title>
+    <meta name="description" content="Poliglota: traduza textos entre português, inglês e francês, com cópia e leitura em voz alta." />
+    <meta name="theme-color" id="theme-color" content="#fff7ee" />
+    <script>
+      try {
+        var stored = null
+        try {
+          stored = window.localStorage.getItem('poliglota-theme')
+        } catch (e) {}
+        var theme =
+          stored === 'light' || stored === 'dark'
+            ? stored
+            : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        document.documentElement.dataset.theme = theme
+        document.getElementById('theme-color').setAttribute('content', theme === 'dark' ? '#0b1020' : '#fff7ee')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.aurora__blob {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 50%;
+  opacity: var(--aurora-alpha);
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+  animation-iteration-count: infinite;
+}
+
+.aurora__blob--1 {
+  top: -20vmax;
+  left: -15vmax;
+  background: radial-gradient(circle, var(--aurora-1), transparent 65%);
+  animation-name: aurora-a;
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+
+.aurora__blob--2 {
+  top: -10vmax;
+  right: -25vmax;
+  background: radial-gradient(circle, var(--aurora-2), transparent 65%);
+  animation-name: aurora-b;
+  animation-duration: 34s;
+  animation-delay: -14s;
+}
+
+.aurora__blob--3 {
+  bottom: -25vmax;
+  left: -10vmax;
+  background: radial-gradient(circle, var(--aurora-3), transparent 65%);
+  animation-name: aurora-c;
+  animation-duration: 24s;
+  animation-delay: -3s;
+}
+
+.aurora__blob--4 {
+  bottom: -20vmax;
+  right: -15vmax;
+  background: radial-gradient(circle, var(--aurora-4), transparent 65%);
+  animation-name: aurora-d;
+  animation-duration: 38s;
+  animation-delay: -20s;
+}

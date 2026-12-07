@@ -1,0 +1,14 @@
+.status {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.status--warning {
+  color: var(--color-warning);
+}
+
+.status--error {
+  color: var(--color-danger);
+  font-weight: 500;
+}

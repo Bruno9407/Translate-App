@@ -1,0 +1,171 @@
+.language-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem 0.75rem;
+  padding: 0.875rem 1rem 1rem;
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-highlight), var(--card-shadow);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .language-bar {
+    background: var(--surface-solid);
+  }
+}
+
+.language-bar__field {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.language-bar label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-pill {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.select-pill select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 2.25rem 0 1rem;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--color-border-control);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  color: var(--color-text);
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.select-pill select:hover {
+  border-color: var(--accent-text);
+}
+
+.select-pill select option {
+  background: var(--surface-solid);
+  color: var(--color-text);
+}
+
+.select-pill__chevron {
+  position: absolute;
+  top: 50%;
+  right: 0.875rem;
+  margin-top: -8px;
+  color: var(--accent-text);
+  pointer-events: none;
+}
+
+.chip {
+  grid-column: 1 / -1;
+  justify-self: start;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  animation: pop var(--dur-med) var(--ease-out) both;
+}
+
+.chip::before {
+  content: '';
+  width: 0.4375rem;
+  height: 0.4375rem;
+  border-radius: 50%;
+  background: var(--accent-cyan-text);
+}
+
+.language-bar__swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-self: end;
+  padding: 0;
+  border: 1px solid var(--color-border-control);
+  border-radius: 50%;
+  background: var(--surface-solid);
+  color: var(--accent-text);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.language-bar__swap:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--accent-text);
+  box-shadow: var(--btn-shadow);
+}
+
+.language-bar__swap:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.language-bar__swap:disabled {
+  color: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+.language-bar__swap-icon {
+  display: inline-flex;
+  transform: rotate(calc(var(--turns, 0) * 180deg));
+  transition: transform 400ms var(--ease-out);
+}
+
+.language-bar__notice {
+  grid-column: 1 / -1;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+/* Telas estreitas: dá mais largura à origem ("Detectar idioma") e compacta a barra, mantendo alvos de 44px */
+@media (max-width: 400px) {
+  .language-bar {
+    grid-template-columns: minmax(0, 1.35fr) auto minmax(0, 1fr);
+    gap: 0.5rem 0.375rem;
+    padding: 0.75rem 0.625rem 0.875rem;
+  }
+
+  .language-bar label {
+    font-size: 0.75rem;
+  }
+
+  .select-pill select {
+    padding: 0 1.75rem 0 0.75rem;
+    font-size: 0.875rem;
+  }
+
+  .select-pill__chevron {
+    right: 0.625rem;
+  }
+}

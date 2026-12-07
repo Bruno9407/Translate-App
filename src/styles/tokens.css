@@ -1,0 +1,121 @@
+/* Tokens de design: tema claro (padrão) e escuro. Componentes só usam var(--token). */
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #fff7ee;
+  --surface-solid: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-hover: rgba(32, 27, 46, 0.07);
+  --color-border: rgba(32, 27, 46, 0.14);
+  --color-border-strong: rgba(32, 27, 46, 0.28);
+  --color-divider: rgba(32, 27, 46, 0.1);
+  --color-border-control: #7d7794;
+
+  --color-text: #201b2e;
+  --color-text-soft: #3b3552;
+  --color-muted: #5b5573;
+  --color-footer: #4a4562;
+  --color-placeholder: #6b6580;
+  --color-disabled: #9a94b0;
+  --color-danger: #b3261e;
+  --color-warning: #7a4a00;
+  --color-focus: #1d5fd6;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-blur: 18px;
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --card-shadow: 0 1px 2px rgba(120, 70, 40, 0.08), 0 14px 36px -12px rgba(150, 80, 60, 0.25);
+
+  --accent-1: #c93a2a;
+  --accent-2: #d6336c;
+  --accent-cyan: #0b7488;
+  --accent-text: #b4235a;
+  --accent-cyan-text: #0b6b7a;
+  --color-accent: var(--accent-text);
+  --color-accent-hover: #c2255c;
+  --color-on-accent: #ffffff;
+
+  --btn-grad: linear-gradient(135deg, #c93a2a, #d6336c);
+  --btn-text: #ffffff;
+  --btn-shadow: 0 8px 20px -8px rgba(194, 37, 92, 0.6);
+  --btn-glow: 0 0 0 4px rgba(194, 37, 92, 0.22), 0 14px 30px -8px rgba(194, 37, 92, 0.65);
+
+  --chip-bg: #d6f3f0;
+  --chip-text: #0b6b7a;
+
+  --aurora-1: #ffb48a;
+  --aurora-2: #cdb8ff;
+  --aurora-3: #a6ead0;
+  --aurora-4: #ffb48a;
+  --aurora-alpha: 0.55;
+
+  --radius: 20px;
+  --radius-sm: 12px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-med: 320ms;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-bg: #0b1020;
+  --surface-solid: #121a33;
+  --color-surface: #121a33;
+  --color-surface-hover: rgba(255, 255, 255, 0.08);
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --color-divider: rgba(255, 255, 255, 0.1);
+  --color-border-control: #7f8bb3;
+
+  --color-text: #f4f6ff;
+  --color-text-soft: #d3d9ef;
+  --color-muted: #a9b3d3;
+  --color-footer: #a9b3d3;
+  --color-placeholder: #9aa6c9;
+  --color-disabled: #6f7aa1;
+  --color-danger: #ff8f8f;
+  --color-warning: #ffd479;
+  --color-focus: #7fe7ff;
+
+  --glass-bg: rgba(18, 26, 51, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 44px -14px rgba(0, 0, 0, 0.6);
+
+  --accent-1: #ff7a59;
+  --accent-2: #ff4d8d;
+  --accent-cyan: #22d3ee;
+  --accent-text: #ff8fb5;
+  --accent-cyan-text: #5eead4;
+  --color-accent: var(--accent-text);
+  --color-accent-hover: #ff6a9f;
+  --color-on-accent: #1a0b1e;
+
+  --btn-grad: linear-gradient(135deg, #ff7a59, #ff4d8d);
+  --btn-text: #1a0b1e;
+  --btn-shadow: 0 8px 22px -8px rgba(255, 77, 141, 0.7);
+  --btn-glow: 0 0 0 4px rgba(255, 77, 141, 0.25), 0 14px 32px -8px rgba(255, 77, 141, 0.8);
+
+  --chip-bg: #0e3a44;
+  --chip-text: #5eead4;
+
+  --aurora-1: #ff4d8d;
+  --aurora-2: #ff7a59;
+  --aurora-3: #22d3ee;
+  --aurora-4: #22d3ee;
+  --aurora-alpha: 0.3;
+}
+
+/* Telas estreitas: blur menor para aliviar a GPU */
+@media (max-width: 600px) {
+  :root,
+  :root[data-theme='light'],
+  :root[data-theme='dark'] {
+    --glass-blur: 10px;
+  }
+}

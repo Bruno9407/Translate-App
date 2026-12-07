@@ -1,0 +1,82 @@
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.icon-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.icon-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: var(--color-surface-hover);
+  color: var(--accent-text);
+}
+
+.icon-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.icon-button:disabled {
+  color: var(--color-disabled);
+  cursor: not-allowed;
+}
+
+/* Falando: fundo e cor distinguem o estado sem depender de movimento */
+.icon-button[data-speaking='true']:not(:disabled) {
+  background: var(--chip-bg);
+  color: var(--chip-text);
+}
+
+.speaker-wave {
+  opacity: 0.45;
+}
+
+.icon-button[data-speaking='true'] .speaker-wave {
+  opacity: 1;
+  animation: wave 1s ease-in-out infinite;
+}
+
+.icon-button[data-speaking='true'] .speaker-wave--2 {
+  animation-delay: 0.25s;
+}
+
+.check-icon {
+  color: var(--accent-cyan-text);
+  animation: pop var(--dur-med) var(--ease-out) both;
+}
+
+.check-icon path {
+  stroke-dasharray: 1;
+  animation: draw var(--dur-med) var(--ease-out) both;
+}
+
+.card-actions__copied {
+  margin-left: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent-cyan-text);
+  animation: copied-in var(--dur-med) var(--ease-out) both;
+}
+
+.card-actions__error {
+  margin-left: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-danger);
+}

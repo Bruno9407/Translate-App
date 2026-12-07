@@ -1,0 +1,16 @@
+node_modules
+dist
+
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+*.local
+*.log
+npm-debug.log*
+coverage/
+.vite/
+.DS_Store
+Thumbs.db
+*.pem
+*.key
